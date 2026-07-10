@@ -1,0 +1,45 @@
+# Local OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Python cache and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# STM32 / embedded build outputs
+Debug/
+Release/
+build/
+*.elf
+*.hex
+*.bin
+*.map
+*.list
+*.o
+*.obj
+*.d
+
+# Training datasets and generated training outputs
+data/
+datasets/
+**/openimages_raw/
+**/calibration/
+**/runs/
+**/weights/
+
+# Model artifacts
+*.pt
+*.pth
+*.onnx
+*.tflite
+*.engine
+
+# Logs and temporary files
+*.log
+tmp/
+temp/
