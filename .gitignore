@@ -29,6 +29,7 @@ data/
 datasets/
 **/openimages_raw/
 **/calibration/
+**/calibration_npz/
 **/runs/
 **/weights/
 
@@ -36,6 +37,7 @@ datasets/
 *.pt
 *.pth
 *.onnx
+*.npz
 *.tflite
 *.engine
 

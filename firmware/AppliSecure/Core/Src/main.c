@@ -141,11 +141,45 @@ static void NonSecure_Init(void)
 {
 
 /* USER CODE BEGIN RIF_Init 0 */
+  /* BootROM may leave higher SAU regions enabled. They overlap the
+     application regions and must be disabled before entering NonSecure. */
+  SAU->CTRL = 0U;
+  for (uint32_t region = 3U; region < 8U; region++)
+  {
+    SAU->RNR = region;
+    SAU->RBAR = 0U;
+    SAU->RLAR = 0U;
+  }
+  SAU->CTRL = SAU_CTRL_ENABLE_Msk;
+  __DSB();
+  __ISB();
 
 /* USER CODE END RIF_Init 0 */
 
   /* set all required IPs as secure privileged */
   __HAL_RCC_RIFSC_CLK_ENABLE();
+
+  /* Configure the SRAM firewalls using the ST isolation LRun template. */
+  RISAF_BaseRegionConfig_t risaf_base_config;
+  __HAL_RCC_RISAF_CLK_ENABLE();
+
+  /* CPUAXI RAM1 hosts the non-secure code, data and stack. */
+  risaf_base_config.EndAddress = 0xFFFFF;
+  risaf_base_config.Filtering = RISAF_FILTER_ENABLE;
+  risaf_base_config.ReadWhitelist = 0xFF;
+  risaf_base_config.WriteWhitelist = 0xFF;
+  risaf_base_config.Secure = RIF_ATTRIBUTE_NSEC;
+  risaf_base_config.PrivWhitelist = RIF_CID_NONE;
+  risaf_base_config.StartAddress = 0x0000;
+  HAL_RIF_RISAF_ConfigBaseRegion(RISAF3, RISAF_REGION_1, &risaf_base_config);
+
+  /* Keep CPUAXI RAM0 and FLEXRAM in the secure domain. */
+  risaf_base_config.EndAddress = 0x9BFFF;
+  risaf_base_config.Secure = RIF_ATTRIBUTE_SEC;
+  HAL_RIF_RISAF_ConfigBaseRegion(RISAF2, RISAF_REGION_1, &risaf_base_config);
+
+  risaf_base_config.EndAddress = 0x63FFF;
+  HAL_RIF_RISAF_ConfigBaseRegion(RISAF7, RISAF_REGION_1, &risaf_base_config);
 
   /* RIF-Aware IPs Config */
 
@@ -156,6 +190,9 @@ static void NonSecure_Init(void)
   /* GPIOE Non Secure Ports Clock Enable */
   __HAL_RCC_GPIOE_CLK_ENABLE();
   HAL_GPIO_ConfigPinAttributes(GPIOE,GPIO_PIN_1,GPIO_PIN_NSEC|GPIO_PIN_NPRIV);
+
+  /* Allow the non-secure application to configure and use USART3. */
+  HAL_RIF_RISC_SetSlaveSecureAttributes(RIF_RISC_PERIPH_INDEX_USART3, RIF_ATTRIBUTE_NSEC|RIF_ATTRIBUTE_NPRIV);
 
 /* USER CODE BEGIN RIF_Init 1 */
 
