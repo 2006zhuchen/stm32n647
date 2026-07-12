@@ -1,0 +1,23 @@
+{
+  "C_Cpp.default.configurationProvider": "",
+  "C_Cpp.errorSquiggles": "enabled",
+  "C_Cpp.intelliSenseEngine": "default",
+  "C_Cpp.autocomplete": "default",
+  "C_Cpp.files.exclude": {
+    "**/Debug/**": true,
+    "**/Release/**": true
+  },
+  "files.associations": {
+    "stm32n6xx_hal.h": "c",
+    "stm32n6xx_hal_conf.h": "c",
+    "main.h": "c"
+  },
+  "search.exclude": {
+    "**/Debug": true,
+    "**/Release": true
+  },
+  "files.watcherExclude": {
+    "**/Debug/**": true,
+    "**/Release/**": true
+  }
+}

@@ -1,7 +1,10 @@
 # Local OS and editor files
 .DS_Store
 Thumbs.db
-.vscode/
+.vscode/*
+!.vscode/c_cpp_properties.json
+!.vscode/extensions.json
+!.vscode/settings.json
 .idea/
 
 # Python cache and virtual environments

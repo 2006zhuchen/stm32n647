@@ -159,6 +159,20 @@ static void NonSecure_Init(void)
   /* set all required IPs as secure privileged */
   __HAL_RCC_RIFSC_CLK_ENABLE();
 
+  /* RIF-Aware IPs Config */
+
+  /* set up GPIO configuration */
+  /* GPIOD Non Secure Ports Clock Enable */
+  __HAL_RCC_GPIOD_CLK_ENABLE();
+  HAL_GPIO_ConfigPinAttributes(GPIOD,GPIO_PIN_9,GPIO_PIN_NSEC|GPIO_PIN_NPRIV);
+  /* GPIOE Non Secure Ports Clock Enable */
+  __HAL_RCC_GPIOE_CLK_ENABLE();
+  HAL_GPIO_ConfigPinAttributes(GPIOE,GPIO_PIN_1,GPIO_PIN_NSEC|GPIO_PIN_NPRIV);
+  /* GPIOG Non Secure Ports Clock Enable */
+  __HAL_RCC_GPIOG_CLK_ENABLE();
+  HAL_GPIO_ConfigPinAttributes(GPIOG,GPIO_PIN_10,GPIO_PIN_NSEC|GPIO_PIN_NPRIV);
+
+/* USER CODE BEGIN RIF_Init 1 */
   /* Configure the SRAM firewalls using the ST isolation LRun template. */
   RISAF_BaseRegionConfig_t risaf_base_config;
   __HAL_RCC_RISAF_CLK_ENABLE();
@@ -181,20 +195,9 @@ static void NonSecure_Init(void)
   risaf_base_config.EndAddress = 0x63FFF;
   HAL_RIF_RISAF_ConfigBaseRegion(RISAF7, RISAF_REGION_1, &risaf_base_config);
 
-  /* RIF-Aware IPs Config */
-
-  /* set up GPIO configuration */
-  /* GPIOD Non Secure Ports Clock Enable */
-  __HAL_RCC_GPIOD_CLK_ENABLE();
-  HAL_GPIO_ConfigPinAttributes(GPIOD,GPIO_PIN_9,GPIO_PIN_NSEC|GPIO_PIN_NPRIV);
-  /* GPIOE Non Secure Ports Clock Enable */
-  __HAL_RCC_GPIOE_CLK_ENABLE();
-  HAL_GPIO_ConfigPinAttributes(GPIOE,GPIO_PIN_1,GPIO_PIN_NSEC|GPIO_PIN_NPRIV);
-
   /* Allow the non-secure application to configure and use USART3. */
-  HAL_RIF_RISC_SetSlaveSecureAttributes(RIF_RISC_PERIPH_INDEX_USART3, RIF_ATTRIBUTE_NSEC|RIF_ATTRIBUTE_NPRIV);
-
-/* USER CODE BEGIN RIF_Init 1 */
+  HAL_RIF_RISC_SetSlaveSecureAttributes(RIF_RISC_PERIPH_INDEX_USART3,
+                                        RIF_ATTRIBUTE_NSEC | RIF_ATTRIBUTE_NPRIV);
 
 /* USER CODE END RIF_Init 1 */
 /* USER CODE BEGIN RIF_Init 2 */

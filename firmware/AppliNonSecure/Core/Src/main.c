@@ -55,6 +55,16 @@
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+static void Diagnostic_Blink(uint32_t count, uint32_t delay_ms)
+{
+  for (uint32_t i = 0; i < count; i++)
+  {
+    HAL_GPIO_WritePin(LED0_GPIO_Port, LED0_Pin, GPIO_PIN_SET);
+    HAL_Delay(delay_ms);
+    HAL_GPIO_WritePin(LED0_GPIO_Port, LED0_Pin, GPIO_PIN_RESET);
+    HAL_Delay(delay_ms);
+  }
+}
 
 /* USER CODE END 0 */
 
@@ -82,8 +92,11 @@ int main(void)
 
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
+  Diagnostic_Blink(3, 120);
+  HAL_Delay(500);
   MX_USART3_UART_Init();
   /* USER CODE BEGIN 2 */
+  Diagnostic_Blink(2, 250);
 
   /* USER CODE END 2 */
 
@@ -95,7 +108,12 @@ int main(void)
 
     /* USER CODE BEGIN 3 */
     const char msg[] = "smart belt boot ok\r\n";
-    HAL_UART_Transmit(&huart3, (uint8_t *)msg, strlen(msg), HAL_MAX_DELAY);
+    HAL_GPIO_TogglePin(LED0_GPIO_Port, LED0_Pin);
+    (void)HAL_UART_Transmit(&huart3, (uint8_t *)msg, strlen(msg), 100);
+    HAL_Delay(500);
+    HAL_GPIO_WritePin(GPIOG,GPIO_PIN_10,GPIO_PIN_SET);
+    HAL_Delay(1000);
+    HAL_GPIO_WritePin(GPIOG,GPIO_PIN_10,GPIO_PIN_RESET);
     HAL_Delay(1000);
   }
   /* USER CODE END 3 */
@@ -116,6 +134,11 @@ void Error_Handler(void)
   __disable_irq();
   while (1)
   {
+    HAL_GPIO_TogglePin(LED0_GPIO_Port, LED0_Pin);
+    for (volatile uint32_t i = 0; i < 800000U; i++)
+    {
+      __NOP();
+    }
   }
   /* USER CODE END Error_Handler_Debug */
 }

@@ -1,0 +1,99 @@
+{
+  "configurations": [
+    {
+      "name": "STM32N647 AppliNonSecure",
+      "compilerPath": "arm-none-eabi-gcc",
+      "intelliSenseMode": "gcc-arm",
+      "cStandard": "gnu11",
+      "cppStandard": "gnu++17",
+      "defines": [
+        "DEBUG",
+        "USE_HAL_DRIVER",
+        "STM32N647xx"
+      ],
+      "includePath": [
+        "${workspaceFolder}/firmware/AppliNonSecure/Core/Inc",
+        "${workspaceFolder}/firmware/Secure_nsclib",
+        "${workspaceFolder}/firmware/Drivers/STM32N6xx_HAL_Driver/Inc",
+        "${workspaceFolder}/firmware/Drivers/STM32N6xx_HAL_Driver/Inc/Legacy",
+        "${workspaceFolder}/firmware/Drivers/CMSIS/Device/ST/STM32N6xx/Include",
+        "${workspaceFolder}/firmware/Drivers/CMSIS/Include"
+      ],
+      "browse": {
+        "path": [
+          "${workspaceFolder}/firmware/AppliNonSecure/Core/Inc",
+          "${workspaceFolder}/firmware/AppliNonSecure/Core/Src",
+          "${workspaceFolder}/firmware/Secure_nsclib",
+          "${workspaceFolder}/firmware/Drivers/STM32N6xx_HAL_Driver/Inc",
+          "${workspaceFolder}/firmware/Drivers/STM32N6xx_HAL_Driver/Inc/Legacy",
+          "${workspaceFolder}/firmware/Drivers/CMSIS/Device/ST/STM32N6xx/Include",
+          "${workspaceFolder}/firmware/Drivers/CMSIS/Include"
+        ],
+        "limitSymbolsToIncludedHeaders": true
+      }
+    },
+    {
+      "name": "STM32N647 AppliSecure",
+      "compilerPath": "arm-none-eabi-gcc",
+      "intelliSenseMode": "gcc-arm",
+      "cStandard": "gnu11",
+      "cppStandard": "gnu++17",
+      "defines": [
+        "DEBUG",
+        "USE_HAL_DRIVER",
+        "STM32N647xx"
+      ],
+      "includePath": [
+        "${workspaceFolder}/firmware/AppliSecure/Core/Inc",
+        "${workspaceFolder}/firmware/Secure_nsclib",
+        "${workspaceFolder}/firmware/Drivers/STM32N6xx_HAL_Driver/Inc",
+        "${workspaceFolder}/firmware/Drivers/STM32N6xx_HAL_Driver/Inc/Legacy",
+        "${workspaceFolder}/firmware/Drivers/CMSIS/Device/ST/STM32N6xx/Include",
+        "${workspaceFolder}/firmware/Drivers/CMSIS/Include"
+      ],
+      "browse": {
+        "path": [
+          "${workspaceFolder}/firmware/AppliSecure/Core/Inc",
+          "${workspaceFolder}/firmware/AppliSecure/Core/Src",
+          "${workspaceFolder}/firmware/Secure_nsclib",
+          "${workspaceFolder}/firmware/Drivers/STM32N6xx_HAL_Driver/Inc",
+          "${workspaceFolder}/firmware/Drivers/STM32N6xx_HAL_Driver/Inc/Legacy",
+          "${workspaceFolder}/firmware/Drivers/CMSIS/Device/ST/STM32N6xx/Include",
+          "${workspaceFolder}/firmware/Drivers/CMSIS/Include"
+        ],
+        "limitSymbolsToIncludedHeaders": true
+      }
+    },
+    {
+      "name": "STM32N647 FSBL",
+      "compilerPath": "arm-none-eabi-gcc",
+      "intelliSenseMode": "gcc-arm",
+      "cStandard": "gnu11",
+      "cppStandard": "gnu++17",
+      "defines": [
+        "DEBUG",
+        "USE_HAL_DRIVER",
+        "STM32N647xx"
+      ],
+      "includePath": [
+        "${workspaceFolder}/firmware/FSBL/Core/Inc",
+        "${workspaceFolder}/firmware/Drivers/STM32N6xx_HAL_Driver/Inc",
+        "${workspaceFolder}/firmware/Drivers/STM32N6xx_HAL_Driver/Inc/Legacy",
+        "${workspaceFolder}/firmware/Drivers/CMSIS/Device/ST/STM32N6xx/Include",
+        "${workspaceFolder}/firmware/Drivers/CMSIS/Include"
+      ],
+      "browse": {
+        "path": [
+          "${workspaceFolder}/firmware/FSBL/Core/Inc",
+          "${workspaceFolder}/firmware/FSBL/Core/Src",
+          "${workspaceFolder}/firmware/Drivers/STM32N6xx_HAL_Driver/Inc",
+          "${workspaceFolder}/firmware/Drivers/STM32N6xx_HAL_Driver/Inc/Legacy",
+          "${workspaceFolder}/firmware/Drivers/CMSIS/Device/ST/STM32N6xx/Include",
+          "${workspaceFolder}/firmware/Drivers/CMSIS/Include"
+        ],
+        "limitSymbolsToIncludedHeaders": true
+      }
+    }
+  ],
+  "version": 4
+}
